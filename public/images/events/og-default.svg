@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#042f2e"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bgGrad)"/>
+  <circle cx="200" cy="150" r="220" fill="#059669" opacity="0.18"/>
+  <circle cx="1000" cy="480" r="240" fill="#0284c7" opacity="0.18"/>
+
+  <!-- Frame -->
+  <rect x="40" y="40" width="1120" height="550" rx="32" fill="#0f172a" fill-opacity="0.65" stroke="#10b981" stroke-opacity="0.3" stroke-width="2.5"/>
+
+  <!-- Top Badge -->
+  <g transform="translate(600, 105)">
+    <rect x="-210" y="-20" width="420" height="40" rx="20" fill="#065f46" fill-opacity="0.6" stroke="#34d399" stroke-width="1.5"/>
+    <text text-anchor="middle" y="6" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="800" fill="#a7f3d0" letter-spacing="2.5">CHILLICOTHE &amp; ROSS COUNTY, OHIO</text>
+  </g>
+
+  <!-- Main Headline -->
+  <text x="600" y="210" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="52" font-weight="900" fill="#ffffff" letter-spacing="-1">Find Help, Hope &amp; Support</text>
+  <text x="600" y="275" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="800" fill="url(#titleGrad)">Community Resources &amp; Events Directory</text>
+
+  <text x="600" y="340" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="500" fill="#94a3b8">
+    Connecting neighbors, families, and case workers with verified local services
+  </text>
+
+  <!-- Pillars Cards -->
+  <g transform="translate(140, 395)">
+    <!-- Pill 1 -->
+    <rect x="0" y="0" width="210" height="70" rx="16" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+    <text x="105" y="32" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f43f5e">24/7 Crisis &amp; 988</text>
+    <text x="105" y="52" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="500" fill="#94a3b8">Immediate Help</text>
+
+    <!-- Pill 2 -->
+    <rect x="235" y="0" width="210" height="70" rx="16" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+    <text x="340" y="32" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f59e0b">Free Meals &amp; Pantries</text>
+    <text x="340" y="52" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="500" fill="#94a3b8">Food Distributions</text>
+
+    <!-- Pill 3 -->
+    <rect x="470" y="0" width="210" height="70" rx="16" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+    <text x="575" y="32" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#38bdf8">Recovery &amp; Support</text>
+    <text x="575" y="52" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="500" fill="#94a3b8">Meetings, MAT, Housing</text>
+
+    <!-- Pill 4 -->
+    <rect x="705" y="0" width="210" height="70" rx="16" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+    <text x="810" y="32" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#10b981">Events Calendar</text>
+    <text x="810" y="52" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="500" fill="#94a3b8">Local Happenings</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="600" y="535" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#e2e8f0" letter-spacing="1">
+    chillicothecommunityresources.com
+  </text>
+</svg>

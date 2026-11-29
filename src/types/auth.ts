@@ -1,18 +1,18 @@
 export interface AuthUser {
+  uid?: string;
   email: string;
   name: string;
   picture?: string;
+  emailVerified?: boolean;
   isSuperUser: boolean;
-  provider: 'google';
+  provider: 'firebase' | 'google';
 }
 
 export const SUPER_USER_EMAILS = [
   'rfannin25@gmail.com',
-  'rfannin@gmail.com',
 ];
 
 export const SUPER_USER_EMAIL = 'rfannin25@gmail.com';
-export const SUPER_USER_PASSWORD = 'Zwicki0417!';
 
 export function isSuperUserEmail(email?: string | null): boolean {
   if (!email) return false;
@@ -25,24 +25,30 @@ export function isUserSuperUser(email?: string | null): boolean {
   return isSuperUserEmail(email);
 }
 
-export function verifySuperUserPassword(password?: string | null): boolean {
-  if (!password) return false;
-  return password.trim() === SUPER_USER_PASSWORD;
-}
-
 export function createAuthUser(
   email: string,
   name?: string,
   picture?: string,
-  isSuperUserConfirmed: boolean = false
+  isSuperUserConfirmed: boolean = false,
+  options?: {
+    uid?: string;
+    emailVerified?: boolean;
+    provider?: 'firebase' | 'google';
+  }
 ): AuthUser {
   const cleanEmail = email.trim().toLowerCase();
-  const isSuperUser = isSuperUserConfirmed && isSuperUserEmail(cleanEmail);
+  const emailVerified = Boolean(options?.emailVerified);
+  const isSuperUser =
+    emailVerified && isSuperUserConfirmed && isSuperUserEmail(cleanEmail);
   return {
+    uid: options?.uid,
     email: cleanEmail,
-    name: name || (isSuperUser ? 'R. Fannin (Super User)' : cleanEmail.split('@')[0]),
+    name:
+      name ||
+      (isSuperUser ? 'R. Fannin (Super User)' : cleanEmail.split('@')[0]),
     picture: picture || undefined,
+    emailVerified,
     isSuperUser,
-    provider: 'google',
+    provider: options?.provider || 'firebase',
   };
 }

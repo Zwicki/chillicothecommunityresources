@@ -19,7 +19,8 @@ import { EventFlyerModal } from './components/EventFlyerModal';
 import { CommunityEvent } from './types/event';
 import { INITIAL_EVENTS } from './data/initialEvents';
 import { parseRouteFromPath, getPathForCategory } from './utils/categoryRoutes';
-import { AuthUser, SUPER_USER_EMAIL, isSuperUserEmail } from './types/auth';
+import { AuthUser } from './types/auth';
+import { verifySessionToken } from './services/firebaseAuthClient';
 import { LoginModal } from './components/LoginModal';
 import { ResourceModal } from './components/ResourceModal';
 import { SupportMeetingsView } from './components/SupportMeetingsView';
@@ -75,29 +76,41 @@ export const App: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<ResourceCategory | 'all'>(initialRoute.category);
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState<boolean>(false);
   
-  // Authentication State (Non-required public access, persistent session)
-  const [currentUser, setCurrentUser] = useState<AuthUser | null>(() => {
-    try {
-      const saved = localStorage.getItem(AUTH_STORAGE_KEY);
-      if (saved) {
-        const parsed: AuthUser = JSON.parse(saved);
-        // Ensure that any cached session claiming superUser actually matches a recognized super user email
-        if (parsed?.isSuperUser && !isSuperUserEmail(parsed.email)) {
-          parsed.isSuperUser = false;
-        }
-        return parsed;
-      }
-      return null;
-    } catch {
-      return null;
-    }
-  });
+  // Authentication State (Non-required public access; session hydrated ONLY after server token verification)
+  const [currentUser, setCurrentUser] = useState<AuthUser | null>(null);
   const [isLoginModalOpen, setIsLoginModalOpen] = useState<boolean>(false);
 
-  const handleLoginSuccess = (user: AuthUser) => {
+  useEffect(() => {
+    let cancelled = false;
+    try {
+      const saved = localStorage.getItem(AUTH_STORAGE_KEY);
+      if (!saved) return;
+      const parsed = JSON.parse(saved) as { idToken?: string };
+      if (!parsed?.idToken || typeof parsed.idToken !== 'string') {
+        localStorage.removeItem(AUTH_STORAGE_KEY);
+        return;
+      }
+      void verifySessionToken(parsed.idToken).then((verifiedUser) => {
+        if (cancelled) return;
+        if (verifiedUser) {
+          setCurrentUser(verifiedUser);
+        } else {
+          localStorage.removeItem(AUTH_STORAGE_KEY);
+          setCurrentUser(null);
+        }
+      });
+    } catch {
+      localStorage.removeItem(AUTH_STORAGE_KEY);
+    }
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const handleLoginSuccess = (user: AuthUser, idToken: string) => {
     setCurrentUser(user);
     try {
-      localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(user));
+      localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify({ idToken }));
     } catch (e) {
       console.error('Failed to save user session', e);
     }
@@ -377,7 +390,7 @@ export const App: React.FC = () => {
 
   const handleClearSubmissions = () => {
     if (!currentUser?.isSuperUser) {
-      alert(`Only the designated super user (${SUPER_USER_EMAIL}) can clear all submissions.`);
+      alert('Only an authorized Super User administrator can clear all submissions.');
       return;
     }
     if (window.confirm('Are you sure you want to clear all recorded submissions?')) {

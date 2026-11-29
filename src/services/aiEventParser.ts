@@ -15,14 +15,19 @@ export interface ParsedEventData {
   linkLabel?: string;
 }
 
-const GEMINI_CANDIDATE_MODELS = [
-  'gemini-3.1-flash-lite',
-  'gemini-3.5-flash-lite',
-  'gemini-3.5-flash',
-  'gemini-flash-latest',
-  'gemini-3.8-flash',
-  'gemini-flash-lite-latest',
-];
+const AUTH_STORAGE_KEY = 'chillicothe_community_auth_user_v1';
+const AI_PARSE_ENDPOINT = '/.netlify/functions/ai-parse-event';
+
+function getStoredIdToken(): string {
+  try {
+    const raw = localStorage.getItem(AUTH_STORAGE_KEY);
+    if (!raw) return '';
+    const parsed = JSON.parse(raw) as { idToken?: unknown };
+    return typeof parsed?.idToken === 'string' ? parsed.idToken.trim() : '';
+  } catch {
+    return '';
+  }
+}
 
 /**
  * Normalizes Facebook and web URLs for cleaner scraping
@@ -94,74 +99,7 @@ async function fetchPageContent(targetUrl: string): Promise<{ text: string; imag
 }
 
 /**
- * Call Gemini AI with candidate model cascade supporting multimodal image vision
- */
-async function callGemini(params: {
-  prompt: string;
-  apiKey: string;
-  imageBase64?: string;
-}): Promise<string> {
-  const { prompt, apiKey, imageBase64 } = params;
-  let lastError: any = null;
-
-  // Prepare parts: text prompt + optional image for Gemini Vision
-  const parts: any[] = [{ text: prompt }];
-
-  if (imageBase64 && imageBase64.trim()) {
-    let cleanBase64 = imageBase64.trim();
-    let mimeType = 'image/jpeg';
-
-    const dataUrlMatch = cleanBase64.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
-    if (dataUrlMatch) {
-      mimeType = dataUrlMatch[1];
-      cleanBase64 = dataUrlMatch[2];
-    }
-
-    parts.push({
-      inline_data: {
-        mime_type: mimeType,
-        data: cleanBase64
-      }
-    });
-  }
-
-  for (const model of GEMINI_CANDIDATE_MODELS) {
-    try {
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts }],
-          generationConfig: {
-            responseMimeType: 'application/json',
-            temperature: 0.1,
-          }
-        })
-      });
-
-      if (!res.ok) {
-        const errJson = await res.json().catch(() => ({}));
-        throw new Error(errJson.error?.message || `Model ${model} returned ${res.status}`);
-      }
-
-      const data = await res.json();
-      const candidate = data.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (candidate) {
-        return candidate;
-      }
-    } catch (err: any) {
-      lastError = err;
-      console.warn(`[AI Event Parser] Model ${model} cascade notice:`, err?.message || err);
-      // Try next candidate model
-    }
-  }
-
-  throw lastError || new Error('All Gemini candidate models failed.');
-}
-
-/**
- * Fallback regex/heuristic parser if Gemini API is unreachable or offline
+ * Fallback regex/heuristic parser if AI proxy is unreachable, unconfigured, or offline
  */
 function heuristicParse(text: string, sourceUrl?: string, scrapedImage?: string): ParsedEventData {
   const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
@@ -224,15 +162,14 @@ function heuristicParse(text: string, sourceUrl?: string, scrapedImage?: string)
 }
 
 /**
- * Main export: Parse an event from a pasted URL, raw text, and/or flyer image using Gemini Multimodal AI
+ * Main export: Parse an event from a pasted URL, raw text, and/or flyer image using authenticated server-side Gemini AI
  */
 export async function parseEventWithAI(params: {
   url?: string;
   rawText?: string;
   imageBase64?: string;
-  customApiKey?: string;
 }): Promise<ParsedEventData> {
-  const { url, rawText, imageBase64, customApiKey } = params;
+  const { url, rawText, imageBase64 } = params;
 
   let contentToParse = (rawText || '').trim();
   let scrapedImage: string | undefined;
@@ -267,70 +204,44 @@ export async function parseEventWithAI(params: {
     throw new Error('Please provide an event link, flyer image, or paste event description text.');
   }
 
-  // 2. Identify Gemini API Key
-  const apiKey = customApiKey 
-    || import.meta.env.VITE_GEMINI_API_KEY 
-    || localStorage.getItem('ccr_gemini_api_key') 
-    || '';
-
-  // 3. Fallback to heuristic parser if no API key is available
-  if (!apiKey) {
-    console.info('[AI Event Parser] No Gemini API key found, using heuristic extraction.');
+  // 2. Check authenticated session token for server-side AI proxy
+  const idToken = getStoredIdToken();
+  if (!idToken) {
+    console.info('[AI Event Parser] No active Firebase session token found, using heuristic extraction.');
     return heuristicParse(contentToParse, url, scrapedImage || imageBase64);
   }
 
-  // 4. Build Multimodal prompt for Gemini
-  const today = new Date();
-  const todayIso = today.toISOString().split('T')[0];
-  const dayOfWeek = today.toLocaleDateString('en-US', { weekday: 'long' });
-
-  const prompt = `You are an expert AI event extractor for a community calendar in Ross County / Chillicothe, Ohio.
-Extract all event and meeting details from the attached flyer image and/or text into strict, valid JSON.
-
-Today is ${dayOfWeek}, ${todayIso}.
-
-Schema:
-{
-  "title": "Clear concise event title (e.g., 'The Light House Men\\'s Meeting Group')",
-  "date": "YYYY-MM-DD (must be a valid date; if it says e.g. 'Mondays', calculate the NEXT upcoming Monday date relative to today ${todayIso})",
-  "endDate": "YYYY-MM-DD or empty string if single day or ongoing",
-  "time": "Time string e.g. '5:00 PM - 6:00 PM' or '10:00 AM - 1:00 PM'",
-  "location": "Facility name and full street address in Chillicothe / Ross County (e.g. 'The Light House, 291 S Paint St, Chillicothe, OH 45601')",
-  "selectedCategories": ["Array from ONLY: Recovery, Mental Health, Food, Health, Housing, Community, Family"],
-  "recurrence": "none, daily, weekly, biweekly, or monthly (if the flyer or text says e.g. 'Every Monday' or 'Mondays', set to 'weekly'; if it repeats monthly set to 'monthly', else 'none')",
-  "description": "Comprehensive, clean, inviting event description detailing the organization, purpose, who is welcome, and what to expect."
-}
-
-Additional context:
-- Event Link URL: ${url || 'None'}
-- Text provided:
-${contentToParse || 'Please extract all details directly from the attached flyer image.'}
-
-Respond ONLY with valid JSON. Do not include markdown code block backticks if possible.`;
+  const todayIso = new Date().toISOString().split('T')[0];
 
   try {
-    const aiJsonStr = await callGemini({
-      prompt,
-      apiKey,
-      imageBase64: imageBase64 || (scrapedImage?.startsWith('data:') ? scrapedImage : undefined)
+    const res = await fetch(AI_PARSE_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${idToken}`,
+      },
+      body: JSON.stringify({
+        url: url?.trim() || undefined,
+        contentToParse: contentToParse.slice(0, 12000),
+        imageBase64: imageBase64 || (scrapedImage?.startsWith('data:') ? scrapedImage : undefined),
+      }),
     });
 
-    const cleanedJsonStr = aiJsonStr.replace(/^```json\s*/i, '').replace(/\s*```$/i, '').trim();
-    let parsed: any;
-    try {
-      parsed = JSON.parse(cleanedJsonStr);
-      if (Array.isArray(parsed) && parsed.length > 0) {
-        parsed = parsed[0];
-      }
-    } catch {
-      // If parsing fails, try finding JSON block
-      const match = cleanedJsonStr.match(/\{[\s\S]*\}/);
-      if (match) {
-        parsed = JSON.parse(match[0]);
+    if (!res.ok) {
+      if (res.status === 401) {
+        console.warn('[AI Event Parser] Session token expired or invalid; sign in again for AI extraction. Falling back to heuristic parser.');
       } else {
-        throw new Error('Could not parse Gemini JSON response');
+        console.warn(`[AI Event Parser] Server AI proxy returned ${res.status}; falling back to heuristic parser.`);
       }
+      return heuristicParse(contentToParse, url, scrapedImage || imageBase64);
     }
+
+    const json = (await res.json()) as { ok?: boolean; data?: any };
+    if (!json?.ok || !json.data || typeof json.data !== 'object') {
+      return heuristicParse(contentToParse, url, scrapedImage || imageBase64);
+    }
+
+    const parsed = json.data;
 
     const validCategories: EventCategory[] = ['Recovery', 'Mental Health', 'Food', 'Health', 'Housing', 'Community', 'Family'];
     const selectedCategories: EventCategory[] = Array.isArray(parsed.selectedCategories)
@@ -356,7 +267,7 @@ Respond ONLY with valid JSON. Do not include markdown code block backticks if po
       linkLabel: parsed.linkLabel || (url?.includes('facebook.com') ? 'Facebook Event' : 'Event Page'),
     };
   } catch (aiErr) {
-    console.warn('[AI Event Parser] Gemini AI parsing error, falling back to heuristic parser:', aiErr);
+    console.warn('[AI Event Parser] AI parsing request failed, falling back to heuristic parser:', aiErr);
     return heuristicParse(contentToParse, url, scrapedImage || imageBase64);
   }
 }

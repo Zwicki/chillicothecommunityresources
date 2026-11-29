@@ -5,6 +5,7 @@ import fs from 'fs';
 
 export default defineConfig({
   base: './',
+  envPrefix: ['VITE_FIREBASE_', 'VITE_GOOGLE_', 'VITE_PUSH_RECOVERY_'],
   plugins: [
     {
       name: 'fix-hash-in-path',

@@ -11,8 +11,40 @@ const STORAGE_KEYS = {
   DELETED_MEETING_IDS: 'ccr_deleted_meeting_ids'
 };
 
+const AUTH_STORAGE_KEY = 'chillicothe_community_auth_user_v1';
+
+function getStoredIdToken(): string {
+  try {
+    if (typeof localStorage === 'undefined') return '';
+    const raw = localStorage.getItem(AUTH_STORAGE_KEY);
+    if (!raw) return '';
+    const parsed = JSON.parse(raw) as { idToken?: unknown };
+    return typeof parsed?.idToken === 'string' ? parsed.idToken.trim() : '';
+  } catch {
+    return '';
+  }
+}
+
+function buildAuthHeaders(extra: Record<string, string> = {}): Record<string, string> {
+  const token = getStoredIdToken();
+  return {
+    ...extra,
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+  };
+}
+
+async function readErrorMessage(res: Response, fallback: string): Promise<string> {
+  try {
+    const data = (await res.json()) as { error?: string; message?: string };
+    return data?.error || data?.message || fallback;
+  } catch {
+    return fallback;
+  }
+}
+
 function getStorageItem<T>(key: string, defaultValue: T): T {
   try {
+    if (typeof localStorage === 'undefined') return defaultValue;
     const raw = localStorage.getItem(key);
     return raw ? JSON.parse(raw) : defaultValue;
   } catch (e) {
@@ -23,6 +55,7 @@ function getStorageItem<T>(key: string, defaultValue: T): T {
 
 function setStorageItem<T>(key: string, value: T): void {
   try {
+    if (typeof localStorage === 'undefined') return;
     localStorage.setItem(key, JSON.stringify(value));
   } catch (e) {
     console.warn(`Error saving ${key} to localStorage:`, e);
@@ -191,23 +224,33 @@ export async function proposeMeeting(proposalData: {
     createdAt: new Date().toISOString()
   };
 
-  // Save locally
-  const currentProposals = getStorageItem<MeetingProposal[]>(STORAGE_KEYS.PROPOSALS, []);
-  currentProposals.unshift(proposal);
-  setStorageItem(STORAGE_KEYS.PROPOSALS, currentProposals);
-
-  // If live API configured, push to PUSH for Recovery server
+  // If live API configured, push to PUSH for Recovery server first so auth errors are never masked
   if (API_BASE_URL) {
+    let res: Response | null = null;
     try {
-      await fetch(`${API_BASE_URL}/api/meetings/propose`, {
+      res = await fetch(`${API_BASE_URL}/api/meetings/propose`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: buildAuthHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify(proposal)
       });
     } catch (e) {
       console.warn('[PUSH for Recovery API] Could not push proposal online; saved locally:', e);
     }
+
+    if (res && (res.status === 401 || res.status === 403)) {
+      const msg = await readErrorMessage(res, `Authentication required (${res.status}).`);
+      throw Object.assign(new Error(msg), { status: res.status });
+    }
+    if (res && !res.ok) {
+      const msg = await readErrorMessage(res, `Failed to submit proposal (${res.status}).`);
+      throw Object.assign(new Error(msg), { status: res.status });
+    }
   }
+
+  // Save locally after remote auth succeeds (or when offline/unconfigured)
+  const currentProposals = getStorageItem<MeetingProposal[]>(STORAGE_KEYS.PROPOSALS, []);
+  currentProposals.unshift(proposal);
+  setStorageItem(STORAGE_KEYS.PROPOSALS, currentProposals);
 
   return {
     success: true,
@@ -238,23 +281,33 @@ export async function reportMeetingError(flagData: {
     createdAt: new Date().toISOString()
   };
 
-  // Save locally
-  const currentFlags = getStorageItem<MeetingFlag[]>(STORAGE_KEYS.FLAGS, []);
-  currentFlags.unshift(flag);
-  setStorageItem(STORAGE_KEYS.FLAGS, currentFlags);
-
-  // If live API configured, send to server
+  // If live API configured, send to server first so auth errors are never masked
   if (API_BASE_URL) {
+    let res: Response | null = null;
     try {
-      await fetch(`${API_BASE_URL}/api/meetings/flag`, {
+      res = await fetch(`${API_BASE_URL}/api/meetings/flag`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: buildAuthHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify(flag)
       });
     } catch (e) {
       console.warn('[PUSH for Recovery API] Could not push flag online; saved locally:', e);
     }
+
+    if (res && (res.status === 401 || res.status === 403)) {
+      const msg = await readErrorMessage(res, `Authentication required (${res.status}).`);
+      throw Object.assign(new Error(msg), { status: res.status });
+    }
+    if (res && !res.ok) {
+      const msg = await readErrorMessage(res, `Failed to submit flag (${res.status}).`);
+      throw Object.assign(new Error(msg), { status: res.status });
+    }
   }
+
+  // Save locally after remote auth succeeds (or when offline/unconfigured)
+  const currentFlags = getStorageItem<MeetingFlag[]>(STORAGE_KEYS.FLAGS, []);
+  currentFlags.unshift(flag);
+  setStorageItem(STORAGE_KEYS.FLAGS, currentFlags);
 
   return {
     success: true,
@@ -279,9 +332,9 @@ export function addDirectMeeting(meetingData: Omit<RecoveryMeeting, 'id'>): Reco
 
   // Also push to API if connected
   if (API_BASE_URL) {
-    fetch(`${API_BASE_URL}/api/meetings/propose`, {
+    fetch(`${API_BASE_URL}/api/meetings`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: buildAuthHeaders({ 'Content-Type': 'application/json' }),
       body: JSON.stringify({
         ...newMeeting,
         status: 'approved',
@@ -321,15 +374,23 @@ export async function getModerationQueue(): Promise<{
   let flags = getStorageItem<MeetingFlag[]>(STORAGE_KEYS.FLAGS, []);
 
   if (API_BASE_URL) {
+    let res: Response | null = null;
     try {
-      const res = await fetch(`${API_BASE_URL}/api/meetings/moderation-queue`);
-      if (res.ok) {
-        const data = await res.json();
-        if (data.proposals) proposals = data.proposals;
-        if (data.flags) flags = data.flags;
-      }
+      res = await fetch(`${API_BASE_URL}/api/meetings/moderation-queue`, {
+        headers: buildAuthHeaders({ Accept: 'application/json' })
+      });
     } catch (e) {
       console.info('Could not reach remote moderation queue, using local queue');
+    }
+
+    if (res && (res.status === 401 || res.status === 403)) {
+      const msg = await readErrorMessage(res, `Forbidden (${res.status}).`);
+      throw Object.assign(new Error(msg), { status: res.status });
+    }
+    if (res && res.ok) {
+      const data = await res.json();
+      if (data.proposals) proposals = data.proposals;
+      if (data.flags) flags = data.flags;
     }
   }
 

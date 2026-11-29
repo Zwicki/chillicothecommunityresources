@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "start": "node serve.cjs"
+    "start": "node serve.cjs",
+    "test": "tsc --noEmit && node scripts/validate-data.cjs && node scripts/verify-ccr.cjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

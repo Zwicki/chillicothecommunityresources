@@ -1,15 +1,29 @@
 import React from 'react';
 import { Resource, ResourceCategory } from '../types/resource';
+import { RecoveryMeeting } from '../types/meeting';
 import { CATEGORIES, CategoryMeta } from '../data/categories';
+import { EMBEDDED_RECOVERY_MEETINGS } from '../data/embeddedMeetingsSeed';
+
+const DAYS_OF_WEEK = [
+  'Sunday',
+  'Monday',
+  'Tuesday',
+  'Wednesday',
+  'Thursday',
+  'Friday',
+  'Saturday',
+];
 
 interface PrintDirectoryViewProps {
   allResources: Resource[];
+  meetings?: RecoveryMeeting[];
   selectedCategoryIds: ResourceCategory[];
   includeCrisisBanner: boolean;
 }
 
 export const PrintDirectoryView: React.FC<PrintDirectoryViewProps> = ({
   allResources,
+  meetings = EMBEDDED_RECOVERY_MEETINGS,
   selectedCategoryIds,
   includeCrisisBanner,
 }) => {
@@ -24,8 +38,11 @@ export const PrintDirectoryView: React.FC<PrintDirectoryViewProps> = ({
     c.id !== 'all' && selectedCategoryIds.includes(c.id as ResourceCategory)
   );
 
-  // Calculate total resources being printed
+  // Calculate total resources being printed (including Support Meetings)
   const totalPrintedCount = categoriesToRender.reduce((sum, cat) => {
+    if (cat.id === 'support-meetings') {
+      return sum + meetings.length;
+    }
     const count = allResources.filter(r => {
       if (cat.id === 'nonprofits') {
         return r.category === 'nonprofits' || (r.tags && r.tags.includes('nonprofit'));
@@ -42,7 +59,7 @@ export const PrintDirectoryView: React.FC<PrintDirectoryViewProps> = ({
         <div className="flex justify-between items-center gap-4">
           <div className="flex items-center gap-4">
             <img 
-              src="./images/life-recovery-society-logo.png" 
+              src="/images/life-recovery-society-logo.png" 
               alt="Life Recovery Society" 
               className="h-20 sm:h-24 w-auto object-contain flex-shrink-0"
             />
@@ -91,6 +108,120 @@ export const PrintDirectoryView: React.FC<PrintDirectoryViewProps> = ({
 
       {/* ================= CATEGORY SECTIONS ================= */}
       {categoriesToRender.map((category: CategoryMeta) => {
+        if (category.id === 'support-meetings') {
+          if (meetings.length === 0) return null;
+
+          // Group meetings by Day of Week (0 = Sunday .. 6 = Saturday) and sort by time
+          const meetingsByDay = DAYS_OF_WEEK.map((dayName, dayIdx) => {
+            const dayMeetings = meetings
+              .filter(m => m.day === dayIdx)
+              .sort((a, b) => (a.time || '').localeCompare(b.time || ''));
+            return { dayName, dayIdx, dayMeetings };
+          }).filter(group => group.dayMeetings.length > 0);
+
+          return (
+            <div key={category.id} className="mb-6">
+              {/* Category Banner */}
+              <div className="border-b-2 border-black pb-1 mb-3 pt-2 print-avoid-break">
+                <div className="flex items-baseline justify-between">
+                  <h2 className="text-sm font-black uppercase tracking-wider text-black">
+                    {category.label}
+                  </h2>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-gray-700">
+                    {meetings.length} {meetings.length === 1 ? 'Meeting' : 'Meetings'}
+                  </span>
+                </div>
+                <p className="text-[10px] text-gray-600 italic">
+                  {category.description} &bull; Schedule organized by day of week. Always verify holiday changes before traveling.
+                </p>
+              </div>
+
+              {meetingsByDay.map(({ dayName, dayMeetings }) => (
+                <div key={dayName} className="mb-4">
+                  <div className="bg-gray-100 border-l-4 border-black px-2 py-1 mb-2 print-avoid-break flex items-baseline justify-between">
+                    <h3 className="text-xs font-black uppercase tracking-wider text-black">
+                      {dayName}
+                    </h3>
+                    <span className="text-[9px] font-bold text-gray-700 uppercase">
+                      {dayMeetings.length} {dayMeetings.length === 1 ? 'Meeting' : 'Meetings'}
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-x-4 gap-y-2.5">
+                    {dayMeetings.map((meeting) => (
+                      <div
+                        key={meeting.id}
+                        className="print-avoid-break border border-gray-300 rounded p-2 text-[10px] leading-snug bg-white"
+                      >
+                        <div className="flex items-baseline justify-between gap-1 border-b border-gray-200 pb-1 mb-1">
+                          <h4 className="font-bold text-xs text-black leading-tight">
+                            {meeting.name}
+                          </h4>
+                          <span className="text-[9px] font-bold text-gray-700 uppercase tracking-tight flex-shrink-0">
+                            [{meeting.fellowship}]
+                          </span>
+                        </div>
+
+                        <div className="space-y-0.5">
+                          <div className="flex items-baseline gap-1">
+                            <span className="font-bold text-black text-[10px]">When:</span>
+                            <span className="font-bold text-black text-[10.5px]">
+                              {dayName}s &bull; {meeting.timeFormatted || meeting.time}
+                            </span>
+                          </div>
+
+                          {(meeting.locationName || meeting.location) && (
+                            <div className="flex items-baseline gap-1">
+                              <span className="font-semibold text-gray-700">Location:</span>
+                              <span className="text-gray-900 font-medium">
+                                {meeting.locationName || meeting.location}
+                              </span>
+                            </div>
+                          )}
+
+                          {(meeting.formattedAddress || meeting.formatted_address) && (
+                            <div className="flex items-baseline gap-1">
+                              <span className="font-semibold text-gray-700">Address:</span>
+                              <span className="text-gray-900">
+                                {meeting.formattedAddress || meeting.formatted_address}
+                              </span>
+                            </div>
+                          )}
+
+                          {meeting.attendanceOption && meeting.attendanceOption !== 'in_person' && (
+                            <div className="flex items-baseline gap-1">
+                              <span className="font-semibold text-gray-700">Format:</span>
+                              <span className="text-gray-900 capitalize">
+                                {meeting.attendanceOption.replace('_', ' ')}
+                              </span>
+                            </div>
+                          )}
+                        </div>
+
+                        {meeting.notes && (
+                          <div className="mt-1 p-1 bg-gray-50 border border-gray-200 rounded text-[9px] text-gray-800">
+                            <span className="font-bold">Note: </span>
+                            <span>{meeting.notes}</span>
+                          </div>
+                        )}
+
+                        {(meeting.conferenceUrl || meeting.conference_url) && (
+                          <div className="mt-1 pt-1 border-t border-gray-100 text-[9px] text-gray-600">
+                            <strong>Link:</strong>{' '}
+                            {(meeting.conferenceUrl || meeting.conference_url || '')
+                              .replace(/^https?:\/\/(www\.)?/, '')
+                              .replace(/\/$/, '')}
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          );
+        }
+
         const resources = allResources.filter(r => {
           if (category.id === 'nonprofits') {
             return r.category === 'nonprofits' || (r.tags && r.tags.includes('nonprofit'));
@@ -159,6 +290,20 @@ export const PrintDirectoryView: React.FC<PrintDirectoryViewProps> = ({
                           {res.availability ? `${res.availability} ` : ''}
                           {res.hours ? `(${res.hours})` : ''}
                         </span>
+                      </div>
+                    )}
+
+                    {res.pastorName && (
+                      <div className="flex items-baseline gap-1">
+                        <span className="font-semibold text-gray-700">Pastor:</span>
+                        <span className="text-gray-900">{res.pastorName}</span>
+                      </div>
+                    )}
+
+                    {res.serviceTimes && (
+                      <div className="flex items-baseline gap-1">
+                        <span className="font-semibold text-gray-700">Services:</span>
+                        <span className="text-gray-900">{res.serviceTimes}</span>
                       </div>
                     )}
                   </div>

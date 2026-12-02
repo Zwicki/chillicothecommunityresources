@@ -25,6 +25,7 @@ import { MeetingAdminModal } from './MeetingAdminModal';
 interface SupportMeetingsViewProps {
   isSuperUser: boolean;
   userEmail?: string;
+  onFilteredMeetingsChange?: (meetings: RecoveryMeeting[]) => void;
 }
 
 const DAYS_OF_WEEK = [
@@ -49,7 +50,8 @@ const FELLOWSHIP_OPTIONS: { id: FellowshipFilter; label: string; bg: string; tex
 
 export const SupportMeetingsView: React.FC<SupportMeetingsViewProps> = ({
   isSuperUser,
-  userEmail
+  userEmail,
+  onFilteredMeetingsChange
 }) => {
   const [meetings, setMeetings] = useState<RecoveryMeeting[]>([]);
   const [loading, setLoading] = useState(true);
@@ -162,6 +164,12 @@ export const SupportMeetingsView: React.FC<SupportMeetingsViewProps> = ({
       return true;
     });
   }, [meetings, selectedDay, searchQuery]);
+
+  useEffect(() => {
+    if (!loading) {
+      onFilteredMeetingsChange?.(filteredMeetings);
+    }
+  }, [filteredMeetings, loading, onFilteredMeetingsChange]);
 
   const handleDeleteMeeting = (meeting: RecoveryMeeting) => {
     if (window.confirm(`Are you sure you want to remove "${meeting.name}" from the support meetings directory?`)) {

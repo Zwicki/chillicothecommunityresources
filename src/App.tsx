@@ -25,6 +25,8 @@ import { LoginModal } from './components/LoginModal';
 import { ResourceModal } from './components/ResourceModal';
 import { SupportMeetingsView } from './components/SupportMeetingsView';
 import { EMBEDDED_RECOVERY_MEETINGS } from './data/embeddedMeetingsSeed';
+import { RecoveryMeeting } from './types/meeting';
+import { fetchMeetings } from './services/pushRecoveryApi';
 import { SearchX, Shield, RefreshCw, ChevronLeft, Printer, Plus, RotateCcw, Download } from 'lucide-react';
 
 const STORAGE_KEY = 'chillicothe_community_submissions_v1';
@@ -365,6 +367,24 @@ export const App: React.FC = () => {
   // Print Configuration State
   const [selectedPrintCategories, setSelectedPrintCategories] = useState<ResourceCategory[]>(allCategoryIds);
   const [printIncludeCrisis, setPrintIncludeCrisis] = useState<boolean>(true);
+  const [allMeetings, setAllMeetings] = useState<RecoveryMeeting[]>(EMBEDDED_RECOVERY_MEETINGS);
+  const [activeFilteredMeetings, setActiveFilteredMeetings] = useState<RecoveryMeeting[] | null>(null);
+  const [printUseFilteredMeetings, setPrintUseFilteredMeetings] = useState<boolean>(false);
+
+  // Hydrate full meetings list for print directory & badge counts
+  useEffect(() => {
+    let cancelled = false;
+    void fetchMeetings({ fellowship: 'all', radius: 50 }).then((data) => {
+      if (!cancelled && Array.isArray(data) && data.length > 0) {
+        setAllMeetings(data);
+      }
+    }).catch((err) => {
+      console.warn('Could not prefetch support meetings:', err);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // Submissions State (stored locally)
   const [submissions, setSubmissions] = useState<UserFeedback[]>(() => {
@@ -476,19 +496,22 @@ export const App: React.FC = () => {
   const handlePrintSingleCategory = (category: ResourceCategory | 'all') => {
     if (category === 'all') {
       setSelectedPrintCategories(allCategoryIds);
+      setPrintUseFilteredMeetings(false);
     } else {
       setSelectedPrintCategories([category]);
+      setPrintUseFilteredMeetings(category === 'support-meetings');
     }
     setPrintIncludeCrisis(true);
     setTimeout(() => {
       window.print();
-    }, 60);
+    }, 100);
   };
 
   // Handle printing custom selected categories from the print modal
   const handleConfirmPrintCustom = (categories: ResourceCategory[], includeCrisis: boolean) => {
     setSelectedPrintCategories(categories);
     setPrintIncludeCrisis(includeCrisis);
+    setPrintUseFilteredMeetings(false);
     setIsPrintModalOpen(false);
     setTimeout(() => {
       window.print();
@@ -512,10 +535,10 @@ export const App: React.FC = () => {
     });
 
     // Support meetings count from recovery meetings directory
-    counts['support-meetings'] = EMBEDDED_RECOVERY_MEETINGS.length;
+    counts['support-meetings'] = allMeetings.length;
 
     return counts;
-  }, [allResources]);
+  }, [allResources, allMeetings]);
 
   // Filtered resources based on category and search
   const filteredResources = useMemo(() => {
@@ -653,7 +676,9 @@ export const App: React.FC = () => {
                 <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
                   <span>{activeCategoryMeta.label}</span>
                   <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">
-                    {filteredResources.length} {filteredResources.length === 1 ? 'Resource' : 'Resources'}
+                    {activeCategory === 'support-meetings'
+                      ? `${(activeFilteredMeetings ?? allMeetings).length} ${(activeFilteredMeetings ?? allMeetings).length === 1 ? 'Meeting' : 'Meetings'}`
+                      : `${filteredResources.length} ${filteredResources.length === 1 ? 'Resource' : 'Resources'}`}
                   </span>
                 </h2>
                 <p className="text-xs text-slate-600 mt-1">
@@ -740,6 +765,7 @@ export const App: React.FC = () => {
               <SupportMeetingsView
                 isSuperUser={Boolean(currentUser?.isSuperUser)}
                 userEmail={currentUser?.email}
+                onFilteredMeetingsChange={setActiveFilteredMeetings}
               />
             ) : filteredResources.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -929,6 +955,7 @@ export const App: React.FC = () => {
       {/* Dedicated Print Layout (Rendered only on media print) */}
       <PrintDirectoryView
         allResources={allResources}
+        meetings={printUseFilteredMeetings && activeFilteredMeetings ? activeFilteredMeetings : allMeetings}
         selectedCategoryIds={selectedPrintCategories}
         includeCrisisBanner={printIncludeCrisis}
       />

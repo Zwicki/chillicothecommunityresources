@@ -114,7 +114,7 @@ export const PrintDirectoryView: React.FC<PrintDirectoryViewProps> = ({
           // Group meetings by Day of Week (0 = Sunday .. 6 = Saturday) and sort by time
           const meetingsByDay = DAYS_OF_WEEK.map((dayName, dayIdx) => {
             const dayMeetings = meetings
-              .filter(m => m.day === dayIdx)
+              .filter(m => Number(m.day) === dayIdx)
               .sort((a, b) => (a.time || '').localeCompare(b.time || ''));
             return { dayName, dayIdx, dayMeetings };
           }).filter(group => group.dayMeetings.length > 0);

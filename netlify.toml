@@ -2,6 +2,10 @@
   command = "npm run build"
   publish = "dist"
 
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "VITE_FIREBASE_API_KEY"
+  SECRETS_SCAN_OMIT_PATHS = "src/services/firebaseAuthClient.ts,dist/**"
+
 [functions]
   directory = "netlify/functions"
 

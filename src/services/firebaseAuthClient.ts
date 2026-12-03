@@ -1,8 +1,23 @@
+import { initializeApp, getApps, getApp } from 'firebase/app';
+import { getAuth, GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
 import { AuthUser, isSuperUserEmail } from '../types/auth';
 
 const FIREBASE_WEB_API_KEY =
   import.meta.env.VITE_FIREBASE_API_KEY ||
   'AIzaSyB1k6AXdXMpH6O7ohmSIURm6ql1r8ud21I';
+
+const FIREBASE_CONFIG = {
+  apiKey: FIREBASE_WEB_API_KEY,
+  authDomain: 'gen-lang-client-0262683249.firebaseapp.com',
+  projectId: 'gen-lang-client-0262683249',
+  storageBucket: 'gen-lang-client-0262683249.firebasestorage.app',
+  appId: '1:63873202408:web:5caae2bc3237db1f67315d',
+};
+
+function getFirebaseAuthInstance() {
+  const app = getApps().length ? getApp() : initializeApp(FIREBASE_CONFIG);
+  return getAuth(app);
+}
 
 const AUTH_VERIFY_ENDPOINT = '/.netlify/functions/auth-verify';
 
@@ -40,6 +55,15 @@ function formatFirebaseRestError(rawMessage?: string): string {
   }
   if (code.includes('TOO_MANY_ATTEMPTS_TRY_LATER')) {
     return 'Too many failed attempts. Please wait a moment and try again.';
+  }
+  if (code.includes('PASSWORD_LOGIN_DISABLED')) {
+    return 'Email/password sign-in is disabled. Please use "Continue with Google" below.';
+  }
+  if (code.includes('POPUP-CLOSED-BY-USER') || code.includes('CANCELLED-POPUP-REQUEST')) {
+    return 'Google sign-in window was closed before completing sign-in.';
+  }
+  if (code.includes('POPUP-BLOCKED')) {
+    return 'Your browser blocked the Google sign-in popup. Please allow popups for this site and try again.';
   }
   return rawMessage || 'Authentication failed. Please try again.';
 }
@@ -255,5 +279,34 @@ export async function signInWithGoogleIdToken(
   return {
     user: { ...verifiedUser, provider: 'google' },
     idToken: data.idToken,
+  };
+}
+
+export async function signInWithGooglePopup(): Promise<{
+  user: AuthUser;
+  idToken: string;
+}> {
+  const auth = getFirebaseAuthInstance();
+  const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: 'select_account' });
+
+  let idToken = '';
+  let displayName: string | undefined;
+  try {
+    const result = await signInWithPopup(auth, provider);
+    idToken = await result.user.getIdToken();
+    displayName = result.user.displayName || undefined;
+  } catch (err: any) {
+    throw new Error(formatFirebaseRestError(err?.code || err?.message));
+  }
+
+  const verifiedUser = await verifySessionToken(idToken, displayName);
+  if (!verifiedUser) {
+    throw new Error('Google sign-in token verification failed.');
+  }
+
+  return {
+    user: { ...verifiedUser, provider: 'google' },
+    idToken,
   };
 }

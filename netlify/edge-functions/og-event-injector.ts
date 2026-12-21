@@ -143,9 +143,7 @@ export default async (request: Request, context: Context) => {
   }
   const host = url.host || "chillicothecommunityresources.com";
   const protocol = url.protocol === "http:" ? "http:" : "https:";
-  const imageUrl = imagePath.startsWith("http")
-    ? imagePath
-    : `${protocol}//${host}${imagePath}${imagePath.includes("?") ? "&" : "?"}v=2`;
+  const imageUrl = imagePath.startsWith("http") ? imagePath : `${protocol}//${host}${imagePath}`;
   const canonicalUrl = `${protocol}//${host}/?event=${encodeURIComponent(eventId)}`;
 
   // Fetch the origin HTML

@@ -32,21 +32,30 @@ import { SearchX, Shield, RefreshCw, ChevronLeft, Printer, Plus, RotateCcw, Down
 const STORAGE_KEY = 'chillicothe_community_submissions_v1';
 const EVENTS_STORAGE_KEY = 'chillicothe_community_events_v2';
 const AUTH_STORAGE_KEY = 'chillicothe_community_auth_user_v1';
-const RESOURCES_STORAGE_KEY = 'chillicothe_community_custom_resources_v2';
+const RESOURCES_STORAGE_KEY = 'chillicothe_community_custom_resources_v3';
 
 export const App: React.FC = () => {
   // Dynamic Resources State (persisted for super user additions/edits/deletions)
   const [resources, setResources] = useState<Resource[]>(() => {
     const defaultResources = resourcesDataRaw as Resource[];
     try {
-      const saved = localStorage.getItem(RESOURCES_STORAGE_KEY) || localStorage.getItem('chillicothe_community_custom_resources_v1');
-      if (saved) {
-        const parsed = JSON.parse(saved);
+      const savedV3 = localStorage.getItem(RESOURCES_STORAGE_KEY);
+      if (savedV3) {
+        const parsed = JSON.parse(savedV3);
         if (Array.isArray(parsed) && parsed.length > 0) {
           const existingIds = new Set(parsed.map((r: Resource) => r.id));
-          // Seamlessly merge in any new default resources (like the 40 newly added Ross County churches)
           const missingDefaults = defaultResources.filter(r => !existingIds.has(r.id));
           return [...parsed, ...missingDefaults];
+        }
+      }
+      // Migrate from v2/v1: refresh built-in defaults (including OhioMHAS recovery residences) while preserving custom user-added entries
+      const legacySaved = localStorage.getItem('chillicothe_community_custom_resources_v2') || localStorage.getItem('chillicothe_community_custom_resources_v1');
+      if (legacySaved) {
+        const parsed = JSON.parse(legacySaved);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          const defaultIds = new Set(defaultResources.map(r => r.id));
+          const legacyCustom = parsed.filter((r: Resource) => !defaultIds.has(r.id) && r.id !== 'sober-another-chance-main');
+          return [...defaultResources, ...legacyCustom];
         }
       }
     } catch (e) {

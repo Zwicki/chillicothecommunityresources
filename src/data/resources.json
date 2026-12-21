@@ -604,19 +604,19 @@
   },
   {
     "id": "sober-registry-orh",
-    "name": "Ohio Recovery Housing (ORH) Registry & Bed Locator",
+    "name": "OhioMHAS Recovery Housing Registry & Bed Locator (Official State Search)",
     "category": "sober-living",
     "categoryLabel": "Sober Living & Recovery Housing",
     "subcategory": "Official State Registry & Bed Locator",
     "hours": "24/7 Online Search & Verification",
-    "website": "https://find.ohiorecoveryhousing.org/search/",
-    "notes": "Official Registry: https://rhsearch.mha.ohio.gov/ | Authoritative state search for certified recovery residences",
-    "description": "The official state directory and bed search tool to verify certified, accredited alcohol- and drug-free recovery housing in Ross County and across Ohio.",
+    "website": "https://rhsearch.mha.ohio.gov/PublicSearch/ResidencePublicSearch?Page=1&City=chillicothe&Zip=45601&HandicapAccessible=False",
+    "notes": "Synced with OhioMHAS Public Search (rhsearch.mha.ohio.gov) — 23 certified recovery residences (168 total beds) in Chillicothe / Ross County (45601). Also see Ohio Recovery Housing: https://find.ohiorecoveryhousing.org/search/",
+    "description": "The official State of Ohio (OhioMHAS) public recovery housing search and verification portal listing all certified, accredited alcohol- and drug-free recovery residences in Chillicothe and Ross County.",
     "bulletPoints": [
-      "Search all Ohio Recovery Housing (ORH) certified Level I, II, III, and IV residences",
-      "Filter specifically by Ross County, Chillicothe (45601), gender, and MAT acceptance",
-      "View operator standards, certified bed counts, and direct contact numbers",
-      "Confirms accreditation with Ohio Department of Mental Health and Addiction Services (OhioMHAS)"
+      "Official OhioMHAS directory of all 23 certified recovery residences (168 beds) in Chillicothe (45601)",
+      "Filter by city, zip code, county (Ross), NARR level (Managed/Supervised), gender, and MAT support",
+      "Displays verified bed counts, target populations, dual diagnosis / veteran support, and operator phone numbers",
+      "Confirms active accreditation with the Ohio Department of Mental Health and Addiction Services (OhioMHAS)"
     ],
     "tags": [
       "sober living",
@@ -626,25 +626,27 @@
       "orh",
       "rhsearch",
       "mha",
-      "certified"
+      "ohiomhas",
+      "certified",
+      "narr"
     ]
   },
   {
     "id": "sober-another-chance-intake",
-    "name": "Another Chance Lifechangers - Recovery Housing Network (Central Intake)",
+    "name": "Another Chance Lifechangers — Recovery Housing Network (Central Intake)",
     "category": "sober-living",
     "categoryLabel": "Sober Living & Recovery Housing",
-    "subcategory": "Faith-Based Certified Network (Men & Women)",
+    "subcategory": "Certified Network (15 Homes • 98 Beds • Men & Women)",
     "address": "536 Mill St., Chillicothe, OH 45601",
     "phone": "740-804-2140",
-    "notes": "Secondary Intake: (740) 573-7005 & (740) 330-4988. Placement through operator; residential street addresses not published for resident safety.",
+    "notes": "OhioMHAS Registered: 15 certified residences in Chillicothe (45601) totaling 98 beds (11 Men’s houses / 72 beds; 4 Women’s houses / 26 beds). Secondary Intake: (740) 573-7005 & (740) 330-4988.",
     "hours": "Call for Current Bed Openings & Screening",
-    "description": "Largest local recovery housing network in Ross County, operating approximately seven certified residential recovery houses for men and women.",
+    "description": "Largest OhioMHAS-certified recovery housing network in Ross County, operating 15 certified residential recovery houses (98 total beds) for men and women in Chillicothe.",
     "bulletPoints": [
-      "Supervised and managed recovery housing levels with live-in Resident Advisors (RAs)",
-      "Structured daily schedule, peer accountability, random drug testing, and employment expectations",
-      "Operates separate designated homes for men and women throughout Chillicothe",
-      "Verify weekly fee, MAT policy, and current waitlist when calling intake"
+      "15 OhioMHAS-certified residences in Chillicothe (45601): 11 Men’s homes (72 beds) and 4 Women’s homes (26 beds)",
+      "NARR Managed and Supervised levels with live-in Resident Advisors (RAs) and peer accountability",
+      "MAT supported across all 4 Women’s homes and multiple Men’s homes (confirm during intake)",
+      "Structured daily schedule, random drug screening, and employment/recovery meeting expectations"
     ],
     "website": "https://www.anotherchancerecovery.org",
     "tags": [
@@ -654,201 +656,429 @@
       "men",
       "women",
       "faith-based",
-      "live-in ra",
+      "mat supported",
       "chillicothe",
-      "recovery housing"
+      "recovery housing",
+      "ohiomhas"
     ]
   },
   {
-    "id": "sober-another-chance-water",
-    "name": "Another Chance: Water Men's Recovery House",
+    "id": "sober-first-capital-recovery",
+    "name": "First Capital Recovery and Counseling (Men’s Recovery Residence)",
     "category": "sober-living",
     "categoryLabel": "Sober Living & Recovery Housing",
-    "subcategory": "Men's Recovery Residence",
-    "address": "Chillicothe, OH (Confidential Placement)",
-    "phone": "740-804-2140",
-    "notes": "Intake: (740) 804-2140 / (740) 573-7005. Placement through Another Chance operator.",
-    "hours": "Call Intake for Openings",
-    "description": "Certified men's recovery residence providing a structured, alcohol- and drug-free home for men rebuilding their lives in recovery.",
+    "subcategory": "Men’s Recovery Residence • Supervised (26 Beds)",
+    "address": "Chillicothe, OH 45601",
+    "phone": "740-773-3272",
+    "hours": "Call for Bed Availability & Intake",
+    "website": "https://www.firstcapitalrecovery.com",
+    "notes": "OhioMHAS Registered (Ross County, 45601) • NARR Level: Supervised • 26 Certified Beds • Target: Men • Special Populations: MAT supported, Dual Diagnosis (MH & SUD), Veterans.",
+    "description": "OhioMHAS-certified Supervised recovery residence for adult men in Chillicothe offering 26 certified beds with integrated MAT, dual-diagnosis (mental health & SUD), and veteran support.",
     "bulletPoints": [
-      "Approximately 6 certified beds for adult men",
-      "Supervised level recovery support with dedicated live-in house leadership",
-      "MAT supported on state registry listing (confirm current medication guidelines during intake)",
-      "Weekly house meetings, curfew compliance, and mandatory random drug screening"
+      "26 OhioMHAS-certified beds for adult men in Chillicothe (45601)",
+      "NARR Level: Supervised recovery housing with structured accountability",
+      "MAT supported, Dual Diagnosis (MH & SUD) friendly, and Veterans welcome",
+      "Direct clinical counseling and recovery support integration through First Capital Recovery"
     ],
-    "website": "https://www.anotherchancerecovery.org",
     "tags": [
       "sober living",
-      "recovery house",
+      "recovery residence",
       "men",
-      "water",
-      "another chance",
-      "mat supported"
+      "first capital",
+      "mat supported",
+      "dual diagnosis",
+      "veterans",
+      "supervised",
+      "chillicothe",
+      "ohiomhas"
     ]
   },
   {
-    "id": "sober-another-chance-walnut",
-    "name": "Another Chance: Walnut Men's Recovery House",
+    "id": "sober-cardinal-brookes-house",
+    "name": "Cardinal Community Coalition: Brooke’s House (Women’s Recovery Residence)",
     "category": "sober-living",
     "categoryLabel": "Sober Living & Recovery Housing",
-    "subcategory": "Men's Recovery Residence",
-    "address": "Chillicothe, OH (Confidential Placement)",
-    "phone": "740-804-2140",
-    "notes": "Intake: (740) 804-2140 / (740) 573-7005. Placement through Another Chance operator.",
-    "hours": "Call Intake for Openings",
-    "description": "Certified men's recovery home focused on long-term sobriety maintenance, community support, and job stability.",
+    "subcategory": "Women’s Recovery Residence • Managed (6 Beds)",
+    "address": "Chillicothe, OH 45601",
+    "phone": "614-285-5111",
+    "hours": "Call for Bed Availability & Intake",
+    "website": "https://cardinaltreatment.com/",
+    "notes": "OhioMHAS Registered (Ross County, 45601) • NARR Level: Managed • 6 Certified Beds • Target: Women • Special Populations: MAT supported, Dual Diagnosis (MH & SUD).",
+    "description": "OhioMHAS-certified Managed recovery residence for adult women in Chillicothe operated by Cardinal Community Coalition, supporting MAT and co-occurring mental health and substance use recovery.",
     "bulletPoints": [
-      "Supervised recovery living with approximately 8 beds for men",
-      "Clean, supportive, alcohol- and drug-free living environment",
-      "Requirements: active job search or employment, chore participation, and meeting attendance",
-      "Supportive mentorship and peer brotherhood"
+      "6 OhioMHAS-certified beds for adult women in Chillicothe (45601)",
+      "NARR Level: Managed recovery housing with structured peer and staff oversight",
+      "MAT supported and Dual Diagnosis (MH & SUD) welcoming",
+      "Call (614) 285-5111 or visit cardinaltreatment.com for intake screening"
     ],
-    "website": "https://www.anotherchancerecovery.org",
     "tags": [
       "sober living",
-      "recovery house",
+      "recovery residence",
+      "women",
+      "cardinal",
+      "brookes house",
+      "mat supported",
+      "dual diagnosis",
+      "managed",
+      "chillicothe",
+      "ohiomhas"
+    ]
+  },
+  {
+    "id": "sober-cardinal-mulberry",
+    "name": "Cardinal Community Coalition: Mulberry (Men’s Recovery Residence)",
+    "category": "sober-living",
+    "categoryLabel": "Sober Living & Recovery Housing",
+    "subcategory": "Men’s Recovery Residence • Managed (8 Beds)",
+    "address": "Chillicothe, OH 45601",
+    "phone": "614-285-5111",
+    "hours": "Call for Bed Availability & Intake",
+    "website": "https://cardinaltreatment.com/",
+    "notes": "OhioMHAS Registered (Ross County, 45601) • NARR Level: Managed • 8 Certified Beds • Target: Men • Special Populations: MAT supported, Dual Diagnosis (MH & SUD).",
+    "description": "OhioMHAS-certified Managed recovery residence for adult men in Chillicothe operated by Cardinal Community Coalition, supporting MAT and co-occurring mental health and substance use recovery.",
+    "bulletPoints": [
+      "8 OhioMHAS-certified beds for adult men in Chillicothe (45601)",
+      "NARR Level: Managed recovery housing with structured peer and staff oversight",
+      "MAT supported and Dual Diagnosis (MH & SUD) welcoming",
+      "Call (614) 285-5111 or visit cardinaltreatment.com for intake screening"
+    ],
+    "tags": [
+      "sober living",
+      "recovery residence",
       "men",
-      "walnut",
-      "another chance",
-      "8 beds"
+      "cardinal",
+      "mulberry",
+      "mat supported",
+      "dual diagnosis",
+      "managed",
+      "chillicothe",
+      "ohiomhas"
+    ]
+  },
+  {
+    "id": "sober-rcca-mulberry",
+    "name": "Ross County Community Action: The Mulberry House (Women’s Recovery Residence)",
+    "category": "sober-living",
+    "categoryLabel": "Sober Living & Recovery Housing",
+    "subcategory": "Women’s Recovery Residence • Managed (5 Beds)",
+    "address": "Chillicothe, OH 45601 (Application Return: 767 Western Ave.)",
+    "phone": "740-772-7222",
+    "hours": "Mon–Fri 8:00 AM – 4:30 PM (Intake & Applications)",
+    "notes": "OhioMHAS Registered (Ross County, 45601) • NARR Level: Managed • 5 Certified Beds • Target: Women • Special Populations: Veterans, Dual Diagnosis (MH & SUD), MAT supported. Alternate intake: (740) 702-7222 ext. 135.",
+    "description": "OhioMHAS-certified Managed recovery residence for adult women in Chillicothe operated by Ross County Community Action, welcoming veterans, MAT, and dual-diagnosis recovery.",
+    "bulletPoints": [
+      "5 OhioMHAS-certified beds for adult women in Chillicothe (45601)",
+      "NARR Level: Managed recovery housing operated by Ross County Community Action",
+      "Veterans, Dual Diagnosis (MH & SUD), and MAT supported",
+      "Call (740) 772-7222 or (740) 702-7222 ext. 135 for intake application and bed openings"
+    ],
+    "tags": [
+      "sober living",
+      "recovery residence",
+      "women",
+      "mulberry house",
+      "ross county community action",
+      "rcca",
+      "veterans",
+      "dual diagnosis",
+      "mat supported",
+      "managed",
+      "ohiomhas"
+    ]
+  },
+  {
+    "id": "sober-rcca-women",
+    "name": "Ross County Community Action: The Hickory House (Women’s Recovery Residences — 2 Units)",
+    "category": "sober-living",
+    "categoryLabel": "Sober Living & Recovery Housing",
+    "subcategory": "Women’s Recovery Residence • Managed (5 Beds Total)",
+    "address": "Chillicothe, OH 45601 (Application Return: 767 Western Ave. / Main Agency: 250 N. Woodbridge Ave.)",
+    "phone": "740-772-7222",
+    "hours": "Mon–Fri 8:00 AM – 4:30 PM (Intake & Applications)",
+    "notes": "OhioMHAS Registered (Ross County, 45601) • Two certified Managed units: The Hickory House (3 beds) and Hickory House (2 beds) = 5 beds total • Target: Women • Veterans, Dual Diagnosis (MH & SUD), MAT supported. Alternate line: (740) 702-7222 ext. 135.",
+    "description": "OhioMHAS-certified Managed recovery residences (The Hickory House — 3-bed and 2-bed units) for adult women operated by Ross County Community Action.",
+    "bulletPoints": [
+      "5 OhioMHAS-certified beds across two Managed women’s residences (3-bed & 2-bed Hickory House units)",
+      "Veterans, Dual Diagnosis (MH & SUD), and MAT supported",
+      "Supportive case management and housing stability connections through RCCA",
+      "Call (740) 772-7222 or (740) 702-7222 ext. 135 for intake and screening"
+    ],
+    "tags": [
+      "sober living",
+      "recovery residence",
+      "women",
+      "hickory house",
+      "ross county community action",
+      "rcca",
+      "veterans",
+      "dual diagnosis",
+      "mat supported",
+      "managed",
+      "ohiomhas"
+    ]
+  },
+  {
+    "id": "sober-reach-jefferson",
+    "name": "REACH for Tomorrow: Jefferson (Men’s Recovery Residence)",
+    "category": "sober-living",
+    "categoryLabel": "Sober Living & Recovery Housing",
+    "subcategory": "Men’s Recovery Residence • Managed (10 Beds)",
+    "address": "Chillicothe, OH 45601 (Confidential Placement)",
+    "phone": "877-997-3224",
+    "hours": "Call Intake Line for Availability & Screening",
+    "website": "https://www.REACHforTomorrowOhio.org",
+    "notes": "OhioMHAS Registered (Ross County, 45601) • NARR Level: Managed • 10 Certified Beds • Target: Men • Special Populations: Veterans, Dual Diagnosis (MH & SUD), MAT supported.",
+    "description": "OhioMHAS-certified Managed men’s recovery residence in Chillicothe operated by REACH for Tomorrow, providing 10 beds with full MAT, veteran, and dual-diagnosis support.",
+    "bulletPoints": [
+      "10 OhioMHAS-certified beds for adult men in Chillicothe (45601)",
+      "NARR Level: Managed recovery residence with structured recovery planning",
+      "Veterans, Dual Diagnosis (MH & SUD), and MAT supported",
+      "Call toll-free (877) 997-3224 or apply at REACHforTomorrowOhio.org"
+    ],
+    "tags": [
+      "sober living",
+      "recovery residence",
+      "men",
+      "reach for tomorrow",
+      "jefferson",
+      "veterans",
+      "dual diagnosis",
+      "mat supported",
+      "managed",
+      "chillicothe",
+      "ohiomhas"
+    ]
+  },
+  {
+    "id": "sober-rc-next-step-mulberry",
+    "name": "The Recovery Center (Pike County Recovery Council): Next Step Recovery Housing — Mulberry Street",
+    "category": "sober-living",
+    "categoryLabel": "Sober Living & Recovery Housing",
+    "subcategory": "Women’s Recovery Residence • Managed (5 Beds)",
+    "address": "Chillicothe, OH 45601",
+    "phone": "740-947-6727",
+    "hours": "Call Intake for Availability & Screening",
+    "website": "https://www.therecoverycouncil.org",
+    "notes": "OhioMHAS Registered (Ross County, 45601) • NARR Level: Managed • 5 Certified Beds • Target: Women • Special Populations: MAT supported, Veterans, Dual Diagnosis (MH & SUD).",
+    "description": "OhioMHAS-certified Managed recovery residence for adult women in Chillicothe operated by Pike County Recovery Council (The Recovery Center), supporting MAT, veterans, and dual-diagnosis care.",
+    "bulletPoints": [
+      "5 OhioMHAS-certified beds for adult women in Chillicothe (45601)",
+      "NARR Level: Managed recovery housing with peer and clinical linkage",
+      "MAT supported, Veterans, and Dual Diagnosis (MH & SUD) welcoming",
+      "Call (740) 947-6727 or visit therecoverycouncil.org for intake"
+    ],
+    "tags": [
+      "sober living",
+      "recovery residence",
+      "women",
+      "next step",
+      "mulberry",
+      "recovery council",
+      "recovery center",
+      "mat supported",
+      "veterans",
+      "dual diagnosis",
+      "managed",
+      "chillicothe",
+      "ohiomhas"
     ]
   },
   {
     "id": "sober-another-chance-western",
-    "name": "Another Chance: Western Men's Recovery House",
+    "name": "Another Chance Lifechangers: Western (Men’s Recovery Residence)",
     "category": "sober-living",
     "categoryLabel": "Sober Living & Recovery Housing",
-    "subcategory": "Men's Recovery Residence (Managed Level)",
-    "address": "Chillicothe, OH (Confidential Placement)",
+    "subcategory": "Men’s Recovery Residence • Managed (10 Beds)",
+    "address": "Chillicothe, OH 45601 (Confidential Placement)",
     "phone": "740-804-2140",
-    "notes": "Intake: (740) 804-2140 / (740) 573-7005. Placement through operator.",
     "hours": "Call Intake for Openings",
-    "description": "Managed-level recovery residence in Chillicothe providing structured living for men transitioning toward independent living.",
-    "bulletPoints": [
-      "Managed-level certification with approximately 6 beds for men",
-      "Focus on self-governance, personal budgeting, and sustained workforce engagement",
-      "Strict zero-tolerance drug/alcohol policy backed by regular screening"
-    ],
     "website": "https://www.anotherchancerecovery.org",
+    "notes": "OhioMHAS Registered (Ross County, 45601) • NARR Level: Managed • 10 Certified Beds • Target: Men • MAT supported. Intake: (740) 804-2140 / (740) 573-7005.",
+    "description": "OhioMHAS-certified Managed men’s recovery residence operated by Another Chance Lifechangers in Chillicothe with 10 certified beds and MAT support.",
+    "bulletPoints": [
+      "10 OhioMHAS-certified beds for adult men in Chillicothe (45601)",
+      "NARR Level: Managed recovery housing with live-in Resident Advisor oversight",
+      "MAT supported on the official OhioMHAS state registry",
+      "Weekly house meetings, curfew accountability, and random drug screening"
+    ],
     "tags": [
       "sober living",
       "recovery house",
       "men",
       "western",
       "another chance",
-      "managed"
+      "mat supported",
+      "managed",
+      "ohiomhas"
     ]
   },
   {
-    "id": "sober-another-chance-main",
-    "name": "Another Chance: Main Men's Recovery House",
+    "id": "sober-another-chance-walnut",
+    "name": "Another Chance Lifechangers: Walnut (Men’s Recovery Residence)",
     "category": "sober-living",
     "categoryLabel": "Sober Living & Recovery Housing",
-    "subcategory": "Men's Recovery Residence",
-    "address": "Chillicothe, OH (Confidential Placement)",
+    "subcategory": "Men’s Recovery Residence • Supervised (12 Beds)",
+    "address": "Chillicothe, OH 45601 (Confidential Placement)",
     "phone": "740-804-2140",
-    "notes": "Intake: (740) 804-2140 / (740) 573-7005. Placement through operator.",
     "hours": "Call Intake for Openings",
-    "description": "Intimate, close-knit supervised men's recovery home offering focused peer support and daily accountability.",
-    "bulletPoints": [
-      "Supervised recovery residence with approximately 4 beds for men",
-      "Close peer mentoring and family-style recovery environment",
-      "Regular attendance at local 12-step or faith-based recovery meetings"
-    ],
     "website": "https://www.anotherchancerecovery.org",
+    "notes": "OhioMHAS Registered (Ross County, 45601) • NARR Level: Supervised • 12 Certified Beds • Target: Men. Intake: (740) 804-2140 / (740) 573-7005.",
+    "description": "OhioMHAS-certified Supervised men’s recovery residence operated by Another Chance Lifechangers in Chillicothe providing 12 beds in a structured, substance-free home.",
+    "bulletPoints": [
+      "12 OhioMHAS-certified beds for adult men in Chillicothe (45601)",
+      "NARR Level: Supervised recovery support with structured daily accountability",
+      "Peer mentorship, employment expectations, and mandatory random drug testing",
+      "Call (740) 804-2140 to verify current openings and guidelines"
+    ],
     "tags": [
       "sober living",
       "recovery house",
       "men",
-      "main",
+      "walnut",
       "another chance",
-      "4 beds"
+      "supervised",
+      "ohiomhas"
+    ]
+  },
+  {
+    "id": "sober-another-chance-water",
+    "name": "Another Chance Lifechangers: Mens Water (Men’s Recovery Residence)",
+    "category": "sober-living",
+    "categoryLabel": "Sober Living & Recovery Housing",
+    "subcategory": "Men’s Recovery Residence • Supervised (6 Beds)",
+    "address": "Chillicothe, OH 45601 (Confidential Placement)",
+    "phone": "740-804-2140",
+    "hours": "Call Intake for Openings",
+    "website": "https://www.anotherchancerecovery.org",
+    "notes": "OhioMHAS Registered (Ross County, 45601) • NARR Level: Supervised • 6 Certified Beds • Target: Men. Intake: (740) 804-2140 / (740) 573-7005.",
+    "description": "OhioMHAS-certified Supervised men’s recovery residence operated by Another Chance Lifechangers in Chillicothe with 6 certified beds.",
+    "bulletPoints": [
+      "6 OhioMHAS-certified beds for adult men in Chillicothe (45601)",
+      "NARR Level: Supervised recovery housing with live-in house leadership",
+      "Weekly house meetings, curfew compliance, and mandatory random drug screening",
+      "Placement coordinated through Another Chance central intake"
+    ],
+    "tags": [
+      "sober living",
+      "recovery house",
+      "men",
+      "water",
+      "another chance",
+      "supervised",
+      "ohiomhas"
+    ]
+  },
+  {
+    "id": "sober-another-chance-church",
+    "name": "Another Chance Lifechangers: Mens Church (Men’s Recovery Residence)",
+    "category": "sober-living",
+    "categoryLabel": "Sober Living & Recovery Housing",
+    "subcategory": "Men’s Recovery Residence • Supervised (4 Beds)",
+    "address": "Chillicothe, OH 45601 (Confidential Placement)",
+    "phone": "740-804-2140",
+    "hours": "Call Intake for Openings",
+    "website": "https://www.anotherchancerecovery.org",
+    "notes": "OhioMHAS Registered (Ross County, 45601) • NARR Level: Supervised • 4 Certified Beds • Target: Men. Intake: (740) 804-2140 / (740) 573-7005.",
+    "description": "OhioMHAS-certified Supervised 4-bed men’s recovery residence operated by Another Chance Lifechangers in Chillicothe.",
+    "bulletPoints": [
+      "4 OhioMHAS-certified beds for adult men in Chillicothe (45601)",
+      "NARR Level: Supervised small-house recovery setting",
+      "Structured recovery expectations, peer accountability, and drug screening",
+      "Placement coordinated through Another Chance central intake"
+    ],
+    "tags": [
+      "sober living",
+      "recovery house",
+      "men",
+      "church",
+      "another chance",
+      "supervised",
+      "ohiomhas"
+    ]
+  },
+  {
+    "id": "sober-another-chance-washington",
+    "name": "Another Chance Lifechangers: Washington (Men’s Recovery Residence)",
+    "category": "sober-living",
+    "categoryLabel": "Sober Living & Recovery Housing",
+    "subcategory": "Men’s Recovery Residence • Supervised (5 Beds)",
+    "address": "Chillicothe, OH 45601 (Confidential Placement)",
+    "phone": "740-804-2140",
+    "hours": "Call Intake for Openings",
+    "website": "https://www.anotherchancerecovery.org",
+    "notes": "OhioMHAS Registered (Ross County, 45601) • NARR Level: Supervised • 5 Certified Beds • Target: Men • MAT supported. Intake: (740) 804-2140 / (740) 573-7005.",
+    "description": "OhioMHAS-certified Supervised 5-bed men’s recovery residence operated by Another Chance Lifechangers in Chillicothe with MAT support.",
+    "bulletPoints": [
+      "5 OhioMHAS-certified beds for adult men in Chillicothe (45601)",
+      "NARR Level: Supervised recovery housing",
+      "MAT supported on the official OhioMHAS state registry",
+      "Placement coordinated through Another Chance central intake"
+    ],
+    "tags": [
+      "sober living",
+      "recovery house",
+      "men",
+      "washington",
+      "another chance",
+      "mat supported",
+      "supervised",
+      "ohiomhas"
+    ]
+  },
+  {
+    "id": "sober-another-chance-men-additional",
+    "name": "Another Chance Lifechangers: Additional Men’s Recovery Residences (6 Certified Homes)",
+    "category": "sober-living",
+    "categoryLabel": "Sober Living & Recovery Housing",
+    "subcategory": "Men’s Recovery Residences • Supervised (35 Beds Total)",
+    "address": "Chillicothe, OH 45601 (Confidential Placement)",
+    "phone": "740-804-2140",
+    "hours": "Call Intake for Openings",
+    "website": "https://www.anotherchancerecovery.org",
+    "notes": "OhioMHAS Registered (Ross County, 45601) • 6 additional Supervised Men’s houses: 5-bed (MAT), 3-bed (MAT), 6-bed (MAT), 7-bed, 10-bed, and 4-bed = 35 certified beds total. Intake: (740) 804-2140.",
+    "description": "Six additional OhioMHAS-certified Supervised men’s recovery residences operated by Another Chance Lifechangers across Chillicothe (35 beds combined, including 3 MAT-supported homes).",
+    "bulletPoints": [
+      "35 OhioMHAS-certified beds across 6 Supervised men’s homes (3, 4, 5, 6, 7, and 10 beds)",
+      "Includes 3 MAT-supported men’s residences (14 MAT-supported beds)",
+      "Live-in Resident Advisors, curfew accountability, and random drug testing",
+      "Call (740) 804-2140 for current bed availability across all locations"
+    ],
+    "tags": [
+      "sober living",
+      "recovery house",
+      "men",
+      "another chance",
+      "mat supported",
+      "supervised",
+      "ohiomhas"
     ]
   },
   {
     "id": "sober-another-chance-women",
-    "name": "Another Chance: Women's Recovery Residences",
+    "name": "Another Chance Lifechangers: Women’s Recovery Residences (4 Certified Homes)",
     "category": "sober-living",
     "categoryLabel": "Sober Living & Recovery Housing",
-    "subcategory": "Women's Recovery Residences",
-    "address": "Chillicothe, OH (Confidential Placement)",
+    "subcategory": "Women’s Recovery Residences • Supervised (26 Beds Total)",
+    "address": "Chillicothe, OH 45601 (Confidential Placement)",
     "phone": "740-804-2140",
-    "notes": "Intake: (740) 804-2140 / (740) 573-7005. Confirm current openings, fees, and waitlist.",
-    "hours": "Call Intake for Openings & Screening",
-    "description": "Dedicated, separate recovery residences for women seeking a safe, sober, and supportive environment in Chillicothe.",
-    "bulletPoints": [
-      "Women-only sober living homes with live-in female Resident Advisors",
-      "Trauma-informed, compassionate peer community fostering life-skills rebuilding",
-      "Mandatory random drug screening, curfew, and vocational/employment expectations"
-    ],
+    "hours": "Call Intake for Openings",
     "website": "https://www.anotherchancerecovery.org",
+    "notes": "OhioMHAS Registered (Ross County, 45601) • 4 Supervised Women’s houses (8-bed, 6-bed, 6-bed, 6-bed = 26 certified beds total) • All 4 homes are MAT supported. Intake: (740) 804-2140.",
+    "description": "Four OhioMHAS-certified Supervised women’s recovery residences (26 beds total) operated by Another Chance Lifechangers in Chillicothe, all supporting Medication-Assisted Treatment (MAT).",
+    "bulletPoints": [
+      "26 OhioMHAS-certified beds across 4 Supervised women’s homes (8, 6, 6, and 6 beds)",
+      "All 4 women’s residences are MAT supported on the official OhioMHAS registry",
+      "Safe, alcohol- and drug-free peer recovery environment with structured house leadership",
+      "Call (740) 804-2140 for screening and current bed openings"
+    ],
     "tags": [
       "sober living",
-      "women",
       "recovery house",
-      "female",
-      "another chance",
-      "women recovery"
-    ]
-  },
-  {
-    "id": "sober-rcca-women",
-    "name": "Ross County Community Action - Women's Recovery Housing (Hickory House Grouping)",
-    "category": "sober-living",
-    "categoryLabel": "Sober Living & Recovery Housing",
-    "subcategory": "Certified Women's Recovery Housing (Level II / Managed)",
-    "address": "Application Return: 767 Western Ave., Chillicothe, OH 45601 (Main Agency: 250 N. Woodbridge Ave.)",
-    "phone": "740-702-7222 ext. 135",
-    "notes": "Lisa Mitchell: Ext. 135 (lmitchell@rossccac.com) | Teresa Juenger: Ext. 102 (tjuenger@rossccac.com). Exact street address not published for resident safety.",
-    "hours": "Mon-Fri 8:00am - 4:00pm (Intake & Applications)",
-    "description": "Certified transitional recovery housing (Ohio Recovery Housing Level II / Managed) for women who have completed treatment and need supportive housing to establish independent sobriety.",
-    "bulletPoints": [
-      "Ohio Recovery Housing Level II (Managed) certified women's recovery home (Hickory House grouping)",
-      "Direct connection with certified RCCAC Peer Recovery Supporters for individualized wrap-around care",
-      "Structured assistance transitioning into permanent independent housing, employment, and education",
-      "Clean, supportive, alcohol- and drug-free environment with clear house standards and random testing"
-    ],
-    "website": "https://www.rossccac.org",
-    "email": "lmitchell@rossccac.com",
-    "tags": [
-      "sober living",
-      "recovery housing",
       "women",
-      "rcca",
-      "community action",
-      "level ii",
-      "managed",
-      "hickory house",
-      "ross county community action"
-    ]
-  },
-  {
-    "id": "sober-reach-jefferson",
-    "name": "REACH for Tomorrow: Jefferson Men's Recovery House",
-    "category": "sober-living",
-    "categoryLabel": "Sober Living & Recovery Housing",
-    "subcategory": "Certified Men's Recovery Residence (Managed Level)",
-    "address": "Chillicothe, OH (Confidential Placement)",
-    "phone": "877-997-3224",
-    "notes": "Placement through REACH for Tomorrow operator. Street address confidential for resident safety.",
-    "hours": "Call Intake for Bed Availability",
-    "description": "Ohio Recovery Housing certified Managed-level recovery home for men operated by REACH for Tomorrow / R.E.A.C.H. Recovery Counseling.",
-    "bulletPoints": [
-      "Managed-level certified recovery residence with approximately 10 beds for adult men",
-      "Part of REACH regional supportive housing network (50+ beds across southern Ohio)",
-      "Integrated clinical counseling, case management, and recovery coaching available",
-      "Structured environment emphasizing relapse prevention, community brotherhood, and workforce re-entry"
-    ],
-    "website": "https://www.reachfortomorrowohio.org",
-    "tags": [
-      "sober living",
-      "men",
-      "reach",
-      "reach for tomorrow",
-      "jefferson",
-      "10 beds",
-      "managed",
-      "recovery house"
+      "another chance",
+      "mat supported",
+      "supervised",
+      "ohiomhas"
     ]
   },
   {
